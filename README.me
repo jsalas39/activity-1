@@ -1,0 +1,58 @@
+# Student Dropout Synthetic Dataset
+
+Este repositorio contiene un dataset sintético generado para el caso de estudio de predicción de deserción estudiantil, usando un **Árbol de Decisión** como modelo de Machine Learning.  
+
+El dataset se creó con **Python** y contiene **500 registros**, cumpliendo los requisitos de la actividad (variables demográficas, académicas, financieras y variable objetivo).
+
+---
+
+## Variables del dataset
+
+### 1. Demográficas
+- **Age**: Edad del estudiante (16 a 29 años).
+- **Gender**: Género (`Male` / `Female`).
+- **Origin**: Procedencia (`Urban` / `Rural`).
+
+### 2. Académicas
+- **HighSchool_Avg**: Promedio de notas en secundaria (media 75, desviación estándar 10).  
+- **Admission_Test**: Puntaje en el examen de admisión (media 70, desviación estándar 15).  
+- **First_Semester_Grades**: Promedio de notas en el primer semestre (media 70, desviación estándar 12).  
+
+### 3. Financieras
+- **Socioeconomic_Level**: Estrato socioeconómico (1 a 5).  
+- **Scholarship**: Beca otorgada (`0` = No, `1` = Sí).  
+- **Loan**: Préstamo estudiantil (`0` = No, `1` = Sí).  
+- **Financial_Aid**: Ayuda financiera (`0` = No, `1` = Sí).  
+
+### 4. Variable objetivo
+- **Dropout**: Deserción del estudiante (`0` = No, `1` = Sí).
+
+---
+
+## Generación del dataset
+
+El dataset fue generado mediante el archivo `generate_dataset.py`, que emplea **NumPy** y **Pandas** para construir datos sintéticos con las siguientes características:
+
+1. **Registros**: 500 estudiantes.  
+2. **Valores nulos**: Se introdujeron de manera aleatoria en un **5% de las columnas académicas** (`HighSchool_Avg`, `Admission_Test`, `First_Semester_Grades`).  
+3. **Outliers**: Se generaron en la variable **HighSchool_Avg** multiplicando por 2 algunos valores seleccionados aleatoriamente.  
+4. **Variables categóricas**: Se incluyen (`Gender`, `Origin`, `Scholarship`, `Loan`, `Financial_Aid`).  
+5. **Balance del target**: La probabilidad de deserción aumenta cuando el estudiante tiene:  
+   - Bajo rendimiento académico (< 65 en secundaria o < 60 en primer semestre).  
+   - Estrato socioeconómico bajo (≤ 2).  
+
+---
+
+## Archivos en el repositorio
+
+- `generate_dataset.py` → Script en Python para generar el dataset.  
+- `student_dropout_dataset.csv` → Dataset sintético generado (500 registros).  
+- `README.md` → Documento con descripción de las variables y del proceso de generación.  
+
+---
+
+## Uso
+
+1. Ejecutar el script:
+   ```bash
+   python generate_dataset.py
